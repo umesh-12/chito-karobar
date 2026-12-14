@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+/* font-family: "Inter", sans-serif; */
+@import 'tailwindcss';
+@import "./assets/css/theme/theme.css";
+
+@import "./assets/css/base/base.css";
+
+@import "./assets/css/components/app-modal.css";
+
+
+
+/* theme  →  base  →  components  →  utilities
+(sabai bhanda kamjor)            (sabai bhanda baliyo)
+
+@import "tailwindcss"; le suru mai yo kram fix garidinchha:
+@layer theme, base, components, utilities;
+
+*/

@@ -1,0 +1,40 @@
+<aside class="side" [class.side--collapsed]="isSidebarCollapsed()">
+  <a class="side__logo" routerLink="/dashboard">
+    @if (isSidebarCollapsed()) {
+      <span class="side__mark">छि</span>
+    } @else {
+      <div class="side__logo-text bg-white p-2">
+        <img src="assets/images/logo.png" alt="Chhito Karobar" />
+      </div>
+    }
+  </a>
+
+  <nav class="side__nav">
+    <ng-container *ngTemplateOutlet="tree; context: { $implicit: MenuList, level: 0 }" />
+  </nav>
+</aside>
+
+<ng-template #tree let-items let-level="level">
+  <ul [class.side__sub]="level > 0">
+    @for (menu of items; track menu.menuId) {
+      <li>
+        @if (menu.children?.length) {
+          <button type="button" class="side__link" [class.is-parent-active]="isActive(menu)"
+            [attr.aria-expanded]="isOpen(menu)" [title]="menu.menuName" (click)="toggle(menu)">
+            <i class="side__icon {{ menu.menuIcon }}"></i>
+            <span class="side__text">{{ menu.menuName }}</span>
+            <i class="side__arrow ri-arrow-right-s-line"></i>
+          </button>
+          @if (isOpen(menu)) {
+            <ng-container *ngTemplateOutlet="tree; context: { $implicit: menu.children, level: level + 1 }" />
+          }
+        } @else {
+          <a class="side__link" [routerLink]="menu.path" routerLinkActive="is-active" [title]="menu.menuName">
+            <i class="side__icon {{ menu.menuIcon }}"></i>
+            <span class="side__text">{{ menu.menuName }}</span>
+          </a>
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

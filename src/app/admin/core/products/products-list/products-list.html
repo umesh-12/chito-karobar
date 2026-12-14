@@ -1,0 +1,100 @@
+<div class="page">
+  <header class="page__head">
+    <div>
+      <h2>Product List</h2>
+      <p>{{ filtered().length }} products</p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="openForm()"><i class="ri-add-line"></i> Add Product</button>
+  </header>
+
+  <section class="card">
+    <div class="toolbar">
+      <input type="search" class="toolbar__search" placeholder="Search by name or SKU" aria-label="Search products" (input)="onSearch($event)" />
+      <select aria-label="Filter by category" (change)="onCategory($event)">
+        <option value="">All categories</option>
+        @for (c of categories(); track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Product</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th class="num">Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (p of pageItems(); track p.id) {
+            <tr>
+              <td><strong>{{ p.name }}</strong><span class="sku">{{ p.sku }}</span></td>
+              <td>{{ p.category }}</td>
+              <td class="num">Rs. {{ p.price | number }}</td>
+              <td class="num">{{ p.stock }}</td>
+              <td><span class="chip chip--{{ status(p).tone }}">{{ status(p).label }}</span></td>
+              <td class="num">
+                <button type="button" class="icon-btn" (click)="openForm(p)" [attr.aria-label]="'Edit ' + p.name"><i class="ri-pencil-line"></i></button>
+                <button type="button" class="icon-btn icon-btn--danger" (click)="askDelete(p)" [attr.aria-label]="'Delete ' + p.name"><i class="ri-delete-bin-line"></i></button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="empty">No products found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="pager">
+      <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <div>
+        <button type="button" class="btn" [disabled]="currentPage() === 1" (click)="page.set(currentPage() - 1)">Previous</button>
+        <button type="button" class="btn" [disabled]="currentPage() === totalPages()" (click)="page.set(currentPage() + 1)">Next</button>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<dialog #formDialog class="modal" aria-labelledby="form-title">
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h3 id="form-title">{{ editingId() === null ? 'Add Product' : 'Edit Product' }}</h3>
+    <div class="grid">
+      <label class="field">
+        <span>Product name</span>
+        <input type="text" formControlName="name" />
+        @if (showError('name')) { <small>Name is required.</small> }
+      </label>
+      <label class="field">
+        <span>SKU</span>
+        <input type="text" formControlName="sku" />
+        @if (showError('sku')) { <small>SKU is required.</small> }
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <input type="text" formControlName="category" />
+        @if (showError('category')) { <small>Category is required.</small> }
+      </label>
+      <label class="field">
+        <span>Price (Rs.)</span>
+        <input type="number" formControlName="price" />
+        @if (showError('price')) { <small>Enter a price above 0.</small> }
+      </label>
+      <label class="field">
+        <span>Stock</span>
+        <input type="number" formControlName="stock" />
+        @if (showError('stock')) { <small>Stock cannot be negative.</small> }
+      </label>
+    </div>
+    <div class="modal__actions">
+      <button type="button" class="btn" (click)="formDialog.close()">Cancel</button>
+      <button type="submit" class="btn btn--primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog #deleteDialog class="modal modal--small" aria-labelledby="delete-title">
+  <h3 id="delete-title">Delete product?</h3>
+  <p>{{ deleting()?.name }} will be removed. This cannot be undone.</p>
+  <div class="modal__actions">
+    <button type="button" class="btn" (click)="deleteDialog.close()">Cancel</button>
+    <button type="button" class="btn btn--danger" (click)="confirmDelete()">Delete</button>
+  </div>
+</dialog>

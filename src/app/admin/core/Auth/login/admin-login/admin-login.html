@@ -1,0 +1,351 @@
+<div class="min-h-screen w-full flex bg-[#F8FAFC] font-sans antialiased overflow-x-hidden">
+
+  <!-- LEFT PANEL: Hero Banner (Hidden on Mobile/Tablet) -->
+  <aside
+    class="hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 xl:p-16 text-white overflow-hidden select-none">
+    <!-- Background Image with Tailwind + Custom CSS Overlay -->
+    <img src="assets/images/login-bg.jpg" alt="Chhito Karobar Business Management"
+      class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-[10000ms] hover:scale-105" />
+    <div class="absolute inset-0 bg-gradient-overlay z-10"></div>
+
+    <!-- Top: Branding -->
+    <div class="relative z-20 flex items-center gap-3 animate-fade-in-down">
+      <div class="rounded-lg bg-white p-1.5 shadow-sm">
+        <img src="assets/images/logo.png" alt="Chhito Karobar" width="240" />
+      </div>
+    </div>
+
+    <!-- Middle: Hero Slogan & Features -->
+    <div class="relative z-20 my-auto max-w-xl animate-fade-in-up">
+      <div
+        class="inline-flex items-center gap-2 px-3 bg-white/10 backdrop-blur-md rounded-full py-1  font-medium text-primary-300 mb-6 border border-white/10">
+        <span class="w-2 h-2 rounded-full bg-primary-400 animate-pulse"></span>
+        Admin Portal • v2.4
+      </div>
+
+      <h1 class="text-4xl xl:text-5xl font-black tracking-tight leading-tight mb-4 text-white">
+        छिटो कारोबार,<br>
+        <span class="text-primary-400">स्मार्ट व्यवस्थापन</span>
+      </h1>
+      <p class="text-lg text-gray-200 font-medium mb-10 leading-relaxed">
+        बिक्री, स्टक र हिसाब, सबै एकै ठाउँमा। Manage billing, live inventory, and multi-branch reports effortlessly.
+      </p>
+
+      <!-- Feature Points -->
+      <div class="space-y-6">
+        @for (feat of features; track feat.title) {
+        <div
+          class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.07] transition-all duration-300 backdrop-blur-xs">
+          <div
+            class="w-11 h-11 rounded-xl bg-primary-500/20 border border-primary-500/60 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="feat.icon" />
+            </svg>
+          </div>
+          <div>
+            <h3 class=" text-white text-base">{{ feat.title }}</h3>
+            <p class="text-sm text-gray-300 mt-0.5">{{ feat.desc }}</p>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Bottom: Legal / Copyright -->
+    <div class="relative z-20 text-gray-200 flex justify-between items-center animate-fade-in-up">
+      <span>&copy; 2026 Chhito Karobar. All Rights Reserved.</span>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white text-gray-300 transition-colors">Help</a>
+        <span>&middot;</span>
+        <a href="#" class="hover:text-white text-gray-300 transition-colors">Privacy</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL: Login Form -->
+  <main class="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 sm:px-12 py-12 bg-white relative">
+    <!-- Mobile/Tablet Branding -->
+    <div class="lg:hidden absolute top-8 left-6 sm:left-12 flex items-center gap-2">
+      <div class="w-9 h-9 rounded-lg bg-[#0B1F3A] flex items-center justify-center">
+        <svg class="w-5 h-5 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <span class="font-extrabold  tracking-tight text-lg">Chhito Karobar</span>
+    </div>
+
+    <div class="w-full max-w-[500px] border border-gray-200 rounded-xl p-6 sm:p-8 mx-auto flex flex-col shadow-xs">
+      <!-- Form Header -->
+      <div class="mb-8 text-left animate-slide-up">
+        <h2 class="text-4xl   tracking-tight">Welcome back</h2>
+        <p class="text-gray-500 mt-2 text-sm">
+          Please enter your credentials to access the admin dashboard.
+        </p>
+      </div>
+
+      <!-- Action Feedback Alerts -->
+      @if (errorMessage()) {
+      <div
+        class="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-3 text-rose-800 text-sm animate-shake"
+        role="alert">
+        <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <div>{{ errorMessage() }}</div>
+      </div>
+      }
+
+      @if (successMessage()) {
+      <div
+        class="mb-6 p-4 bg-primary-50 border border-primary-200 rounded-xl flex items-start gap-3 text-primary-800 text-sm animate-fade-in"
+        role="alert">
+        <svg class="w-5 h-5 text-primary-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>{{ successMessage() }}</div>
+      </div>
+      }
+
+      <!-- Login Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5 animate-slide-up"
+        style="animation-delay: 100ms;" novalidate>
+        <!-- Email Field -->
+        <div>
+          <label for="email" class="block   tracking-wider  mb-1.5">
+            Email Address
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <svg class="w-5 h-5 transition-colors duration-200"
+                [ngClass]="isFieldInvalid('email') ? 'text-rose-400' : 'text-slate-400'" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+              </svg>
+            </div>
+            <input id="email" type="email" formControlName="email" autocomplete="email"
+              placeholder="admin@chhitokarobar.com"
+              class="w-full pl-11 pr-4 py-3 rounded-md border bg-white  placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all duration-200 text-[15px]"
+              [ngClass]="isFieldInvalid('email')
+                ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-200/50 bg-rose-50/10'
+                : 'border-slate-200 focus:border-[#0B1F3A] focus:ring-[#0B1F3A]/10'" aria-describedby="email-error"
+              [attr.aria-invalid]="isFieldInvalid('email')" />
+          </div>
+          @if (isFieldInvalid('email')) {
+          <p id="email-error" class="mt-1.5  text-rose-600 flex items-center gap-1">
+            @if (loginForm.get('email')?.hasError('required')) {
+            <span>Email address is required.</span>
+            } @else {
+            <span>Please enter a valid email address.</span>
+            }
+          </p>
+          }
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label for="password" class="block   tracking-wider ">
+              Password
+            </label>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <svg class="w-5 h-5 transition-colors duration-200"
+                [ngClass]="isFieldInvalid('password') ? 'text-rose-400' : 'text-slate-400'" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+              autocomplete="current-password" placeholder="••••••••"
+              class="w-full pl-11 pr-12 py-3 rounded-md border bg-white  placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all duration-200 text-[15px]"
+              [ngClass]="isFieldInvalid('password')
+                ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-200/50 bg-rose-50/10'
+                : 'border-slate-200 focus:border-[#0B1F3A] focus:ring-[#0B1F3A]/10'" aria-describedby="password-error"
+              [attr.aria-invalid]="isFieldInvalid('password')" />
+            <button type="button" (click)="togglePasswordVisibility()"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover: focus:outline-none cursor-pointer"
+              title="Show / hide password" aria-label="Toggle password visibility">
+              @if (showPassword()) {
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+              </svg>
+              } @else {
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              }
+            </button>
+          </div>
+          @if (isFieldInvalid('password')) {
+          <p id="password-error" class="mt-1.5  text-rose-600">
+            @if (loginForm.get('password')?.hasError('required')) {
+            <span>Password is required.</span>
+            } @else {
+            <span>Password must be at least 6 characters long.</span>
+            }
+          </p>
+          }
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between text-sm py-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" formControlName="rememberMe"
+              class="w-4 h-4 rounded text-primary-600 border-slate-300 focus:ring-primary-500/30 focus:ring-2 cursor-pointer" />
+            <span class="text-slate-600 text-sm">Remember me</span>
+          </label>
+          <button type="button" (click)="openForgot()"
+            class="text-sm font-semibold text-primary-600 hover:text-primary-700 transition-colors cursor-pointer focus:outline-none focus-visible:underline">
+            Forgot password?
+          </button>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="isSubmitting()"
+          class="w-full py-3.5 px-4 bg-[#0B1F3A] hover:bg-[#071527] text-white font-semibold rounded-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/30 focus:ring-offset-2 active:scale-[0.99] disabled:opacity-75 disabled:cursor-not-allowed shadow-lg shadow-[#0B1F3A]/10 mt-2">
+          @if (isSubmitting()) {
+          <svg class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+            </path>
+          </svg>
+          <span>Signing in...</span>
+          } @else {
+          <span>Sign In</span>
+          }
+        </button>
+      </form>
+
+      <div class="mt-6 text-center text-sm text-slate-600">
+        Don't have an account?
+        <button type="button" (click)="openRegister()"
+          class="font-semibold text-primary-600 hover:text-primary-700 hover:underline cursor-pointer">
+          Create account
+        </button>
+      </div>
+
+      <!-- Footer Help Support -->
+      <div class="mt-8 pt-6 border-t border-gray-100 text-center  text-slate-400">
+        Need technical support?
+        <a href="tel:+9771234567" class="text-slate-600 hover: font-semibold underline">Contact us</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Popup -->
+  <dialog #forgotDialog aria-labelledby="forgot-title"
+    class="app-modal w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 shadow-2xl"
+    (click)="$event.target === forgotDialog && closeForgot()">
+    <div class="relative p-8 text-center">
+      <button type="button" (click)="closeForgot()" aria-label="Close"
+        class="absolute right-4 top-3 text-2xl text-gray-400 hover:text-gray-700 cursor-pointer">&times;</button>
+
+      @if (!forgotSent()) {
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-100 text-2xl">🔒</div>
+      <h3 id="forgot-title" class="text-2xl  ">Forgot password?</h3>
+      <p class="mt-2 text-sm text-gray-500">Enter your email and we'll send you a reset link.</p>
+
+      <form (submit)="sendResetLink($event)" class="mt-6 text-left" novalidate>
+        <input type="email" [formControl]="forgotEmail" aria-label="Email address" placeholder="admin@chhitokarobar.com"
+          class="w-full rounded-md border border-slate-200 px-4 py-3  focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/10" />
+        @if (forgotEmail.touched && forgotEmail.invalid) {
+        <p class="mt-1.5  text-rose-600">Please enter a valid email address.</p>
+        }
+        <button type="submit" [disabled]="forgotSending()"
+          class="mt-4 w-full rounded-md bg-[#0B1F3A] py-3 font-semibold text-white hover:bg-[#071527] disabled:opacity-75 cursor-pointer">
+          {{ forgotSending() ? 'Sending...' : 'Send reset link' }}
+        </button>
+      </form>
+      } @else {
+      <div
+        class="success-pop mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">
+        ✓</div>
+      <h3 id="forgot-title" class="text-2xl  ">Check your email</h3>
+      <p class="mt-2 text-sm text-gray-500 break-words">If an account exists for {{ forgotEmail.value }}, a reset link
+        has been sent.</p>
+      <button type="button" (click)="closeForgot()"
+        class="mt-6 w-full rounded-md bg-[#0B1F3A] py-3 font-semibold text-white hover:bg-[#071527] cursor-pointer">
+        Back to login
+      </button>
+      }
+    </div>
+  </dialog>
+
+  <!-- Create Account Popup -->
+  <dialog #registerDialog aria-labelledby="register-title"
+    class="app-modal w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 shadow-2xl"
+    (click)="$event.target === registerDialog && closeRegister()">
+    <div class="relative p-8">
+      <button type="button" (click)="closeRegister()" aria-label="Close"
+        class="absolute right-4 top-3 text-2xl text-gray-400 hover:text-gray-700 cursor-pointer">&times;</button>
+
+      @if (!registerDone()) {
+      <h3 id="register-title" class="text-center text-2xl  ">Create account</h3>
+      <p class="mt-2 text-center text-sm text-gray-500">Fill in your details to get started.</p>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="reg-fullName" class="mb-1 block   tracking-wider ">Full name</label>
+          <input id="reg-fullName" type="text" formControlName="fullName" autocomplete="name"
+            class="w-full rounded-md border border-slate-200 px-4 py-3  focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/10" />
+          @if (showRegisterError('fullName')) {
+          <p class="mt-1  text-rose-600">Full name is required.</p>
+          }
+        </div>
+        <div>
+          <label for="reg-email" class="mb-1 block   tracking-wider ">Email address</label>
+          <input id="reg-email" type="email" formControlName="email" autocomplete="email"
+            class="w-full rounded-md border border-slate-200 px-4 py-3  focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/10" />
+          @if (showRegisterError('email')) {
+          <p class="mt-1  text-rose-600">Please enter a valid email address.</p>
+          }
+        </div>
+        <div>
+          <label for="reg-password" class="mb-1 block   tracking-wider ">Password</label>
+          <input id="reg-password" type="password" formControlName="password" autocomplete="new-password"
+            class="w-full rounded-md border border-slate-200 px-4 py-3  focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/10" />
+          @if (showRegisterError('password')) {
+          <p class="mt-1  text-rose-600">Password must be at least 6 characters long.</p>
+          }
+        </div>
+        <div>
+          <label for="reg-confirmPassword" class="mb-1 block   tracking-wider ">Confirm password</label>
+          <input id="reg-confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password"
+            class="w-full rounded-md border border-slate-200 px-4 py-3  focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/10" />
+          @if (passwordMismatch()) {
+          <p class="mt-1  text-rose-600">Passwords do not match.</p>
+          }
+        </div>
+
+        <button type="submit" [disabled]="registering()"
+          class="w-full rounded-md bg-[#0B1F3A] py-3 font-semibold text-white hover:bg-[#071527] disabled:opacity-75 cursor-pointer">
+          {{ registering() ? 'Creating...' : 'Create account' }}
+        </button>
+      </form>
+      } @else {
+      <div class="text-center">
+        <div
+          class="success-pop mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">
+          ✓</div>
+        <h3 id="register-title" class="text-2xl  ">Account created</h3>
+        <p class="mt-2 text-sm text-gray-500">You can now sign in with your new account.</p>
+        <button type="button" (click)="closeRegister()"
+          class="mt-6 w-full rounded-md bg-[#0B1F3A] py-3 font-semibold text-white hover:bg-[#071527] cursor-pointer">
+          Back to login
+        </button>
+      </div>
+      }
+    </div>
+  </dialog>
+</div>

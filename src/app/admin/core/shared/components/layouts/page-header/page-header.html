@@ -1,0 +1,24 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <button type="button" class="topbar__toggle" (click)="onHamburgerClick()" aria-label="Toggle sidebar">
+      <i class="ri-menu-line"></i>
+    </button>
+    <h1 class="topbar__title">Welcome To Divine Veterinary Clinic</h1>
+  </div>
+
+  <div class="topbar__right">
+    <div class="user">
+      <button type="button" class="user__button" (click)="toggleUserMenu($event)" [attr.aria-expanded]="userMenuOpen()">
+        <span class="user__avatar">{{ (userData?.username || 'A').charAt(0).toUpperCase() }}</span>
+        <span class="user__name">{{ userData?.username || 'Admin' }}</span>
+        <i class="ri-arrow-down-s-line"></i>
+      </button>
+
+      @if (userMenuOpen()) {
+        <div class="user__menu">
+          <button type="button" (click)="logout()"><i class="ri-logout-box-r-line"></i> Logout</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

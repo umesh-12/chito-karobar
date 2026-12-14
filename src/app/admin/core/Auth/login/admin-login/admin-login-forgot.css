@@ -1,0 +1,56 @@
+.forgot-dialog {
+  margin: auto;
+  border: 0;
+  opacity: 0;
+  transform: translateY(32px) scale(0.92);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+
+.forgot-dialog::backdrop {
+  background: rgb(11 31 58 / 0);
+  backdrop-filter: blur(0);
+  transition: all 0.35s allow-discrete;
+}
+
+.forgot-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.forgot-dialog[open]::backdrop {
+  background: rgb(11 31 58 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  .forgot-dialog[open] {
+    opacity: 0;
+    transform: translateY(32px) scale(0.92);
+  }
+  .forgot-dialog[open]::backdrop {
+    background: rgb(11 31 58 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.success-pop {
+  animation: success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes success-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forgot-dialog,
+  .forgot-dialog::backdrop,
+  .success-pop {
+    transition: none;
+    animation: none;
+  }
+}

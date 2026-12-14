@@ -1,0 +1,16 @@
+<div class="layout" [class.collapsed]="collapsed()" [class.mobile-open]="mobileOpen()">
+  <div class="layout__side">
+    <app-page-sidebar [isSidebarCollapsed]="collapsed() && !mobileOpen()" (menuToggle)="toggleSidebar()" />
+  </div>
+
+  @if (mobileOpen()) {
+    <div class="layout__backdrop" (click)="mobileOpen.set(false)"></div>
+  }
+
+  <div class="layout__main">
+    <app-page-header (menuToggle)="toggleSidebar()" />
+    <main class="layout__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

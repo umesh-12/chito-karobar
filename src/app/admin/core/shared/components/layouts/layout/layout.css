@@ -1,0 +1,12 @@
+.layout { display: flex; min-height: 100vh; background: #f8fafc; }
+.layout__side { position: sticky; top: 0; z-index: 40; flex-shrink: 0; width: 260px; height: 100vh; transition: width 0.2s, transform 0.2s; }
+.collapsed .layout__side { width: 70px; }
+.layout__main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.layout__content { flex: 1; }
+.layout__backdrop { display: none; }
+
+@media (max-width: 991px) {
+  .layout__side, .collapsed .layout__side { position: fixed; left: 0; width: 260px; transform: translateX(-100%); visibility: hidden; transition: transform 0.2s, visibility 0.2s; }
+  .mobile-open .layout__side { transform: none; visibility: visible; }
+  .layout__backdrop { display: block; position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / 0.4); }
+}

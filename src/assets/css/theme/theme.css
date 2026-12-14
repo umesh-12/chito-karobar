@@ -1,0 +1,41 @@
+
+@theme {
+  /* Primary (blue) */
+  --color-primary-100: #d6e9f8;
+  --color-primary-200: #a4cdef;
+  --color-primary-300: #71b1e6;
+  --color-primary-400: #3992dc;
+  --color-primary-500: #0173d2;
+  --color-primary-600: #0163b5;
+  --color-primary-700: #015093;
+  --color-primary-800: #014076;
+  --color-primary-900: #003058;
+
+  /* Secondary (orange) */
+  --color-secondary-100: #fee7d8;
+  --color-secondary-200: #fcc8a8;
+  --color-secondary-300: #fba978;
+  --color-secondary-400: #fa8843;
+  --color-secondary-500: #f8660e;
+  --color-secondary-600: #d5580c;
+  --color-secondary-700: #ae470a;
+  --color-secondary-800: #8b3908;
+  --color-secondary-900: #682b06;
+
+  /* Gray */
+  --color-gray-100: #f1f4f8;
+  --color-gray-200: #e2e7ee;
+  --color-gray-300: #cbd3dd;
+  --color-gray-400: #98a4b3;
+  --color-gray-500: #677483;
+  --color-gray-600: #4b5766;
+  --color-gray-700: #364152;
+  --color-gray-800: #222c3c;
+  --color-gray-900: #111a29;
+
+  /* Text colors */
+  --color-heading: #0b1f3a;
+  --color-body: #364152;
+  --color-muted: #677483;
+}
+

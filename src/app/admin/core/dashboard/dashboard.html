@@ -1,0 +1,139 @@
+<div class="dash">
+
+  <section class="hero">
+    <div>
+      <h2 class="hero__title">Dashboard</h2>
+      <p class="hero__text">Here is what is happening in your business today.</p>
+    </div>
+    <div class="hero__actions">
+      <button type="button" class="btn btn--ghost"><i class="ri-download-2-line"></i> Export</button>
+      <button type="button" class="btn btn--accent"><i class="ri-add-line"></i> New Sale</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <article class="card stat stat--blue">
+      <div class="stat__top">
+        <span class="stat__icon"><i class="ri-money-dollar-circle-line"></i></span>
+        <span class="chip chip--up">+12%</span>
+      </div>
+      <p class="stat__label">Today's Sales</p>
+      <p class="stat__value">Rs. 48,250</p>
+      <p class="muted">from yesterday</p>
+    </article>
+    <article class="card stat stat--orange">
+      <div class="stat__top">
+        <span class="stat__icon"><i class="ri-shopping-cart-2-line"></i></span>
+        <span class="chip chip--up">+8</span>
+      </div>
+      <p class="stat__label">Orders</p>
+      <p class="stat__value">126</p>
+      <p class="muted">new today</p>
+    </article>
+    <article class="card stat stat--green">
+      <div class="stat__top">
+        <span class="stat__icon"><i class="ri-shopping-bag-3-line"></i></span>
+        <span class="chip chip--flat">24</span>
+      </div>
+      <p class="stat__label">Products</p>
+      <p class="stat__value">1,340</p>
+      <p class="muted">categories</p>
+    </article>
+    <article class="card stat stat--red">
+      <div class="stat__top">
+        <span class="stat__icon"><i class="ri-alarm-warning-line"></i></span>
+        <span class="chip chip--down">!</span>
+      </div>
+      <p class="stat__label">Low Stock</p>
+      <p class="stat__value">9</p>
+      <p class="muted">needs reorder</p>
+    </article>
+  </section>
+
+  <section class="split">
+    <article class="card">
+      <div class="card__head">
+        <div>
+          <h3 class="card__title">Weekly Sales</h3>
+          <p class="muted">Rs. in thousands</p>
+        </div>
+        <p class="total">Rs. 3.04 lakh</p>
+      </div>
+      <svg class="chart" viewBox="0 0 690 236" role="img" aria-label="Weekly sales chart">
+        <defs>
+          <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0173d2" stop-opacity="0.28" />
+            <stop offset="1" stop-color="#0173d2" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <line x1="40" x2="680" y1="200" y2="200" class="chart__grid"/><text x="28" y="204" text-anchor="end">0</text><line x1="40" x2="680" y1="140" y2="140" class="chart__grid"/><text x="28" y="144" text-anchor="end">20</text><line x1="40" x2="680" y1="80" y2="80" class="chart__grid"/><text x="28" y="84" text-anchor="end">40</text><line x1="40" x2="680" y1="20" y2="20" class="chart__grid"/><text x="28" y="24" text-anchor="end">60</text>
+        <polygon points="50,200 50,104 150,77 250,116 350,44 450,20 550,71 650,56 650,200" fill="url(#salesFill)" />
+        <polyline points="50,104 150,77 250,116 350,44 450,20 550,71 650,56" class="chart__line" />
+        <circle cx="50" cy="104" r="5" class="chart__dot"><title>Mon: Rs. 32k</title></circle><text x="50" y="228" text-anchor="middle">Mon</text><circle cx="150" cy="77" r="5" class="chart__dot"><title>Tue: Rs. 41k</title></circle><text x="150" y="228" text-anchor="middle">Tue</text><circle cx="250" cy="116" r="5" class="chart__dot"><title>Wed: Rs. 28k</title></circle><text x="250" y="228" text-anchor="middle">Wed</text><circle cx="350" cy="44" r="5" class="chart__dot"><title>Thu: Rs. 52k</title></circle><text x="350" y="228" text-anchor="middle">Thu</text><circle cx="450" cy="20" r="5" class="chart__dot"><title>Fri: Rs. 60k</title></circle><text x="450" y="228" text-anchor="middle">Fri</text><circle cx="550" cy="71" r="5" class="chart__dot"><title>Sat: Rs. 43k</title></circle><text x="550" y="228" text-anchor="middle">Sat</text><circle cx="650" cy="56" r="5" class="chart__dot"><title>Sun: Rs. 48k</title></circle><text x="650" y="228" text-anchor="middle">Sun</text>
+      </svg>
+    </article>
+
+    <article class="card">
+      <div class="card__head"><h3 class="card__title">Low Stock Items</h3></div>
+      <ul class="stock">
+        <li>
+          <div class="row"><span>Dog Food 5kg</span><strong class="tone-red">2 left</strong></div>
+          <div class="meter"><span class="meter__fill meter__fill--red" style="width: 10%"></span></div>
+        </li>
+        <li>
+          <div class="row"><span>Cat Litter 10L</span><strong class="tone-red">3 left</strong></div>
+          <div class="meter"><span class="meter__fill meter__fill--red" style="width: 15%"></span></div>
+        </li>
+        <li>
+          <div class="row"><span>Pet Shampoo</span><strong class="tone-orange">6 left</strong></div>
+          <div class="meter"><span class="meter__fill meter__fill--orange" style="width: 30%"></span></div>
+        </li>
+        <li>
+          <div class="row"><span>Leash (Medium)</span><strong class="tone-orange">8 left</strong></div>
+          <div class="meter"><span class="meter__fill meter__fill--orange" style="width: 40%"></span></div>
+        </li>
+      </ul>
+    </article>
+  </section>
+
+  <article class="card">
+    <div class="card__head"><h3 class="card__title">Recent Orders</h3></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Order</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#1026</strong></td>
+            <td><span class="avatar">SS</span>Sita Sharma</td>
+            <td>13 Dec 2026</td>
+            <td><strong>Rs. 3,450</strong></td>
+            <td><span class="chip chip--up">Paid</span></td>
+          </tr>
+          <tr>
+            <td><strong>#1025</strong></td>
+            <td><span class="avatar">RT</span>Ram Thapa</td>
+            <td>13 Dec 2026</td>
+            <td><strong>Rs. 1,200</strong></td>
+            <td><span class="chip chip--wait">Pending</span></td>
+          </tr>
+          <tr>
+            <td><strong>#1024</strong></td>
+            <td><span class="avatar">AG</span>Anita Gurung</td>
+            <td>12 Dec 2026</td>
+            <td><strong>Rs. 7,900</strong></td>
+            <td><span class="chip chip--up">Paid</span></td>
+          </tr>
+          <tr>
+            <td><strong>#1023</strong></td>
+            <td><span class="avatar">BR</span>Bikash Rai</td>
+            <td>12 Dec 2026</td>
+            <td><strong>Rs. 2,150</strong></td>
+            <td><span class="chip chip--down">Cancelled</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</div>
